@@ -5,6 +5,7 @@ import '@fontsource/cormorant-garamond/500-italic.css';
 import '@fontsource/dm-sans/400.css';
 import '@fontsource/dm-sans/500.css';
 import '@fontsource/dm-sans/600.css';
+import Analytics from '@vercel/analytics/astro';
 import { siteConfig } from '../config/site';
 
 interface Props {
@@ -40,9 +41,10 @@ const fullOgImageUrl = `https://titipjualizah.vercel.app/og-image.jpg`;
     <link rel="canonical" href={canonicalUrl} />
 
     <!-- Favicon & Touch Icons -->
+    <link rel="icon" type="image/webp" href="/logo.webp" />
     <link rel="icon" type="image/png" href="/logo.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.webp" />
 
     <!-- Open Graph / WhatsApp / Facebook -->
     <meta property="og:type" content="website" />
@@ -139,6 +141,9 @@ const fullOgImageUrl = `https://titipjualizah.vercel.app/og-image.jpg`;
   </head>
   <body class="selection:bg-blush-200 selection:text-rosebrand-800">
     <slot />
+
+    <!-- Vercel Web Analytics -->
+    <Analytics />
 
     <!-- Lightweight IntersectionObserver for fade-up animation -->
     <script>

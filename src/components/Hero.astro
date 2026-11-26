@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import { siteConfig, getWhatsAppUrl } from '../config/site';
 import Icon from './Icon.astro';
-import heroImg from '../assets/hero/hero-showcase.jpg';
+import heroImg from '../assets/hero/hero-showcase.webp';
 
 const waUrl = getWhatsAppUrl();
 ---
@@ -68,9 +68,10 @@ const waUrl = getWhatsAppUrl();
           <div class="overflow-hidden rounded-2xl aspect-[4/5] shadow-sm bg-stone-100">
             <Image
               src={heroImg}
-              alt="Koleksi fashion preloved wanita di Titip Jual Izah"
+              alt="Homestore dan koleksi baju preloved wanita di Titip Jual Izah"
               loading="eager"
-              class="w-full h-full object-cover"
+              fetchpriority="high"
+              class="w-full h-full object-cover object-[center_35%]"
             />
           </div>
 
