@@ -139,8 +139,8 @@ export const siteConfig = {
       tagline: 'Kirim barang ke admin, kamu tinggal santai menunggu laporan penjualan.',
       keunggulan: 'Praktis, hemat waktu, tanpa repot teknis penjualan sama sekali.',
       cocokUntuk: 'Cocok untuk penitip yang sibuk atau ingin layanan menyeluruh.',
-      biaya: 'Rp7.000 / baju',
-      biayaDetail: 'DP Rp4.000/baju di awal setelah paket diterima admin, sisa Rp3.000/baju saat barang sudah ada yang checkout.',
+      biaya: 'Rp10.000 / baju',
+      biayaDetail: 'DP Rp5.000/baju di awal setelah paket diterima admin, sisa Rp5.000/baju saat barang sudah ada yang checkout.',
       checklistTitle: 'Yang Kak Izah kerjakan:',
       checklist: [
         'Foto aesthetic produk yang memikat pembeli',
@@ -209,7 +209,7 @@ export const siteConfig = {
     },
     {
       fitur: 'Biaya Jasa',
-      terimaBeres: 'Rp7.000 / baju (DP Rp4.000 + Pelunasan Rp3.000)',
+      terimaBeres: 'Rp10.000 / baju (DP Rp5.000 + Pelunasan Rp5.000)',
       titipBiasa: 'Rp5.000 / foto (Paket Hemat 10 foto Rp25.000)',
     },
     {
@@ -263,7 +263,7 @@ export const siteConfig = {
         'Skincare & makeup: diterima walau segel/plastik sudah dibuka atau tanpa box, selama belum kedaluwarsa dan sisa isi dijelaskan jujur di caption. Tanggal kedaluwarsa / nomor batch wajib terlihat di foto. [KONFIRMASI IZAH: apakah produk sangat personal seperti lipstik/maskara bekas pakai diterima atau tidak].',
         'Jumlah barang: minimal 10 pcs, maksimal 30 pcs per sekali pengiriman.',
         'Ongkos kirim paket ke alamat admin ditanggung oleh penitip.',
-        'Biaya jasa Rp7.000/pcs: DP Rp4.000/pcs dibayar setelah paket diterima admin, dan sisa Rp3.000/pcs dilunasi saat ada barang yang terjual. [KONFIRMASI IZAH: waktu pelunasan sisa].',
+        'Biaya jasa Rp10.000/pcs: DP Rp5.000/pcs dibayar setelah paket diterima admin, dan sisa Rp5.000/pcs dilunasi saat ada barang yang terjual.',
         'Harga jual ditentukan oleh penitip sendiri atau bisa mengikuti rekomendasi realistis dari admin.',
       ],
       closingNote: 'Dengan menitipkan barang ke sistem Terima Beres, penitip dianggap telah membaca dan menyetujui seluruh ketentuan di atas.',
@@ -447,8 +447,32 @@ export const siteConfig = {
   // ==========================================
   faqs: [
     {
+      question: '1. Mengapa terdapat biaya di awal, dan tidak dibayarkan setelah barang terjual?',
+      answer: `Kami bekerja sebagai penyedia jasa titip jual. Biaya tersebut merupakan biaya jasa untuk proses pemotretan produk, pengemasan, hingga promosi produk dengan jangkauan yang luas.
+
+Kami tidak menetapkan margin keuntungan dari penjualan barang Anda. Seluruh biaya yang dikenakan adalah murni untuk layanan jasa yang kami berikan sesuai dengan kemampuan dan fasilitas kami.`,
+    },
+    {
+      question: '2. Bagaimana jika barang tidak terjual dalam masa penitipan 3 bulan?',
+      answer: `Kami melakukan promosi secara berulang melalui grup WhatsApp dan story WhatsApp dengan jangkauan lebih dari 900 kontak, yang merupakan target pasar yang tepat di bidang fashion sejak tahun 2024.
+
+Sistem promosi yang kami terapkan adalah:
+1. Tahap 1: Promosi dengan harga yang telah ditentukan.
+2. Tahap 2: Promosi dengan harga sale.
+3. Tahap 3: Promosi dengan harga super sale.
+
+Apabila setelah seluruh tahapan tersebut barang masih belum terjual, penitip akan tetap mendapatkan hasil foto produk yang telah dilengkapi dengan keterangan ukuran dan harga. Dengan demikian, penitip tetap dapat mempromosikan barangnya secara mandiri dan tidak pulang dengan tangan kosong.`,
+    },
+    {
+      question: '3. Mengapa pada sistem terima beres diwajibkan mengirimkan foto terlebih dahulu, padahal barang dapat dipilih langsung di homestore?',
+      answer: `Ketentuan ini berlaku dengan alasan sebagai berikut:
+1. Admin tidak dapat selalu berada di homestore selama 24 jam, sehingga diperlukan seleksi awal melalui foto.
+2. Berdasarkan pengalaman sejak tahun 2024, banyak penitip yang memberikan barang dengan model lama, yang kurang diminati oleh target pasar kami yang menyasar model kekinian dan sering kali menimbulkan keluhan karena barang tidak laku.
+3. Terdapat kasus di mana penitip mengirimkan 10 pcs barang, namun sebagian di antaranya tidak memenuhi syarat untuk dititipjualkan. Oleh karena itu, untuk kenyamanan bersama, kami menetapkan kewajiban untuk mengirimkan foto terlebih dahulu sebelum barang dikirimkan ke homestore.`,
+    },
+    {
       question: 'Bedanya sistem Terima Beres dan Titip Jual Biasa apa, Kak?',
-      answer: 'Di sistem Terima Beres, kamu tinggal kirim baju ke alamat admin. Kak Izah yang urus foto aesthetic, ukur LD/PJ, posting, packing wangi, sampai kirim ke pembeli (biaya Rp7.000/baju). Sedangkan di sistem Titip Jual Biasa, baju tetap di rumahmu; kamu yang foto, ukur, dan kirim sendiri, admin hanya bantu promosikan fotomu ke 4 sosmed (biaya mulai Rp5.000/foto atau paket hemat Rp25.000/10 foto).',
+      answer: 'Di sistem Terima Beres, kamu tinggal kirim baju ke alamat admin. Kak Izah yang urus foto aesthetic, ukur LD/PJ, posting, packing wangi, sampai kirim ke pembeli (biaya Rp10.000/baju). Sedangkan di sistem Titip Jual Biasa, baju tetap di rumahmu; kamu yang foto, ukur, dan kirim sendiri, admin hanya bantu promosikan fotomu ke 4 sosmed (biaya mulai Rp5.000/foto atau paket hemat Rp25.000/10 foto).',
     },
     {
       question: 'Barang apa saja yang bisa dititip di Titip Jual Izah?',
@@ -459,20 +483,8 @@ export const siteConfig = {
       answer: 'Bisa, asalkan status barang (apakah original atau non-original) dijelaskan secara jujur di caption. Dilarang keras menyebut barang non-original sebagai original. Detail dan kualitas barang wajib dikonsultasikan dulu lewat chat WhatsApp sebelum barang diterima.',
     },
     {
-      question: 'Barang saya ditolak saat cek model, kenapa ya?',
-      answer: 'Admin melakukan kurasi model terlebih dahulu sebelum kamu mengirim paket untuk memastikan barang yang masuk memang diminati calon pembeli dan cepat laku. Kriteria penolakan biasanya karena model sudah terlalu out-of-date, kondisi kotor/berdebu, ada noda permanen, robek/bolong, atau bukan kategori yang kami terima.',
-    },
-    {
-      question: 'Kapan pembayaran sisa biaya jasa untuk sistem Terima Beres?',
-      answer: 'Di sistem Terima Beres, kamu hanya membayar DP sebesar Rp4.000/pcs setelah barangmu sampai dan diverifikasi oleh admin. Sisa biaya Rp3.000/pcs baru dilunasi nanti saat barang titipanmu sudah mulai laku terjual [KONFIRMASI IZAH: waktu pelunasan sisa].',
-    },
-    {
-      question: 'Kalau barang saya tidak kunjung laku, bagaimana?',
-      answer: 'Untuk sistem Titip Jual Biasa, postingan tetap tayang sesuai paket. Untuk sistem Terima Beres, admin akan mengevaluasi penyesuaian harga bersama kamu atau membuat konten promo ulang. Meskipun belum laku, kamu tetap mendapatkan foto katalog rapi dan data ukuran lengkap yang siap pakai kapan saja. Jika setelah masa titip yang disepakati barang ingin ditarik kembali, barang bisa dikirim balik ke alamatmu [KONFIRMASI IZAH: syarat dan opsi retur barang titipan].',
-    },
-    {
       question: 'Bagaimana cara bayar biaya jasanya?',
-      answer: 'Metode pembayaran kami mendukung transfer bank, e-wallet, dan QRIS. Detail nomor pembayaran resmi akan dikirimkan langsung oleh Kak Izah melalui chat WhatsApp saat kamu mendaftar.',
+      answer: 'Metode pembayaran kami mendukung transfer bank, e-wallet, dan QRIS. Detail info pembayaran resmi akan dikirimkan langsung oleh Kak Izah melalui chat WhatsApp saat kamu mendaftar.',
     },
   ] as FaqItem[],
 };
