@@ -7,7 +7,7 @@ import logoImg from '../assets/logo.webp';
 const waUrl = getWhatsAppUrl();
 ---
 
-<header class="sticky top-0 z-40 bg-cream-50/95 backdrop-blur-sm border-b border-blush-100 transition-all duration-200">
+<header class="sticky top-0 z-50 bg-cream-50/95 backdrop-blur-sm border-b border-blush-100 transition-all duration-200">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 h-18 sm:h-20 flex items-center justify-between font-body">
     
     <!-- Logo Gambar Transparan Titip Jual Izah -->
@@ -22,26 +22,181 @@ const waUrl = getWhatsAppUrl();
       </div>
     </a>
 
-    <!-- Nav Links (DM Sans 500) -->
-    <nav class="hidden md:flex items-center gap-6 lg:gap-7 text-sm font-medium text-warmtext-muted">
+    <!-- Desktop Nav Links (DM Sans 500) -->
+    <nav class="hidden md:flex items-center gap-5 lg:gap-6 text-sm font-medium text-warmtext-muted">
       <a href="#pilih-sistem" class="hover:text-rosebrand-600 transition-colors">Pilih Sistem</a>
       <a href="#alur-daftar" class="hover:text-rosebrand-600 transition-colors">Alur Daftar</a>
       <a href="#syarat-ketentuan" class="hover:text-rosebrand-600 transition-colors">Syarat &amp; Ketentuan</a>
       <a href="#kategori" class="hover:text-rosebrand-600 transition-colors">Kategori</a>
+      <a href="#contoh-barang" class="hover:text-rosebrand-600 transition-colors">Contoh Barang</a>
       <a href="#testimoni" class="hover:text-rosebrand-600 transition-colors">Testimoni</a>
       <a href="#faq" class="hover:text-rosebrand-600 transition-colors">FAQ</a>
     </nav>
 
-    <!-- Top WhatsApp Button (DM Sans 600) -->
-    <a
-      href={waUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      class="inline-flex items-center gap-2 px-4 py-2 sm:px-5 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-rosebrand-600 hover:bg-rosebrand-700 text-white shadow-btn hover:-translate-y-0.5 active:translate-y-0 transition-all"
-    >
-      <Icon name="message-circle" class="w-4 h-4 text-white" />
-      <span>Chat WhatsApp</span>
-    </a>
+    <!-- Top Right Actions (WhatsApp Button + Mobile Hamburger) -->
+    <div class="flex items-center gap-2 sm:gap-3">
+      <!-- WhatsApp CTA Button -->
+      <a
+        href={waUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-rosebrand-600 hover:bg-rosebrand-700 text-white shadow-btn hover:-translate-y-0.5 active:translate-y-0 transition-all"
+      >
+        <Icon name="message-circle" class="w-4 h-4 text-white shrink-0" />
+        <span class="inline sm:inline">Chat WhatsApp</span>
+      </a>
+
+      <!-- Mobile Hamburger / 3-Line Menu Button (Only Visible on Mobile) -->
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        class="md:hidden w-10 h-10 rounded-full bg-white border border-blush-200 hover:border-rosebrand-300 text-warmtext-dark flex items-center justify-center shadow-xs transition-colors focus:outline-none focus:ring-2 focus:ring-rosebrand-500/20"
+        aria-label="Buka Menu Navigasi"
+        aria-expanded="false"
+        aria-controls="mobile-menu-drawer"
+      >
+        <span id="nav-icon-menu"><Icon name="menu" class="w-5 h-5 text-warmtext-dark" /></span>
+        <span id="nav-icon-close" class="hidden"><Icon name="x" class="w-5 h-5 text-warmtext-dark" /></span>
+      </button>
+    </div>
 
   </div>
+
+  <!-- Mobile Dropdown Menu Drawer -->
+  <div
+    id="mobile-menu-drawer"
+    class="hidden md:hidden bg-white/98 backdrop-blur-md border-b border-blush-200 shadow-soft transition-all duration-300 font-body"
+  >
+    <div class="max-w-6xl mx-auto px-4 py-4 space-y-1">
+      <div class="flex items-center justify-between px-3 pb-2 border-b border-stone-200/60 mb-2">
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-rosebrand-600">
+          Daftar Menu Halaman
+        </span>
+        <span class="text-[11px] text-warmtext-muted">Klik untuk langsung menuju bagian</span>
+      </div>
+
+      <a href="#pilih-sistem" class="mobile-nav-item flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-cream-50 text-sm font-medium text-warmtext-dark transition-colors">
+        <span class="flex items-center gap-2.5">
+          <span class="w-2 h-2 rounded-full bg-rosebrand-500"></span>
+          <span>Pilih Sistem Layanan</span>
+        </span>
+        <span class="text-xs text-rosebrand-600 font-medium">Terima Beres / Biasa</span>
+      </a>
+
+      <a href="#alur-daftar" class="mobile-nav-item flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-cream-50 text-sm font-medium text-warmtext-dark transition-colors">
+        <span class="flex items-center gap-2.5">
+          <span class="w-2 h-2 rounded-full bg-stone-300"></span>
+          <span>Alur Daftar</span>
+        </span>
+        <span class="text-xs text-warmtext-muted">4 Langkah Mudah</span>
+      </a>
+
+      <a href="#syarat-ketentuan" class="mobile-nav-item flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-cream-50 text-sm font-medium text-warmtext-dark transition-colors">
+        <span class="flex items-center gap-2.5">
+          <span class="w-2 h-2 rounded-full bg-stone-300"></span>
+          <span>Syarat &amp; Ketentuan</span>
+        </span>
+        <span class="text-xs text-warmtext-muted">Kondisi &amp; Aturan</span>
+      </a>
+
+      <a href="#kategori" class="mobile-nav-item flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-cream-50 text-sm font-medium text-warmtext-dark transition-colors">
+        <span class="flex items-center gap-2.5">
+          <span class="w-2 h-2 rounded-full bg-stone-300"></span>
+          <span>7 Kategori Barang</span>
+        </span>
+        <span class="text-xs text-warmtext-muted">Baju, Tas, Hijab, dll.</span>
+      </a>
+
+      <a href="#contoh-barang" class="mobile-nav-item flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-cream-50 text-sm font-medium text-warmtext-dark transition-colors">
+        <span class="flex items-center gap-2.5">
+          <span class="w-2 h-2 rounded-full bg-rosebrand-500"></span>
+          <span>Contoh Barang Titip Jual</span>
+        </span>
+        <span class="text-[11px] font-semibold text-rosebrand-600 bg-blush-100 px-2 py-0.5 rounded-full">Video Real</span>
+      </a>
+
+      <a href="#testimoni" class="mobile-nav-item flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-cream-50 text-sm font-medium text-warmtext-dark transition-colors">
+        <span class="flex items-center gap-2.5">
+          <span class="w-2 h-2 rounded-full bg-stone-300"></span>
+          <span>Testimoni Penitip</span>
+        </span>
+        <span class="text-xs text-warmtext-muted">Bukti Chat Asli</span>
+      </a>
+
+      <a href="#faq" class="mobile-nav-item flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-cream-50 text-sm font-medium text-warmtext-dark transition-colors">
+        <span class="flex items-center gap-2.5">
+          <span class="w-2 h-2 rounded-full bg-stone-300"></span>
+          <span>FAQ / Tanya Jawab</span>
+        </span>
+        <span class="text-xs text-warmtext-muted">Pertanyaan Umum</span>
+      </a>
+
+      <!-- Quick Action inside Mobile Menu -->
+      <div class="pt-3 mt-2 border-t border-blush-200/80">
+        <a
+          href={waUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full py-3 px-4 rounded-xl text-center text-xs sm:text-sm font-semibold bg-rosebrand-600 hover:bg-rosebrand-700 text-white shadow-btn flex items-center justify-center gap-2"
+        >
+          <Icon name="message-circle" class="w-4 h-4 text-white" />
+          <span>Hubungi Kak Izah via WhatsApp</span>
+        </a>
+      </div>
+
+    </div>
+  </div>
 </header>
+
+<script>
+  // Mobile Hamburger Menu Toggle Script
+  const menuBtn = document.getElementById('mobile-menu-toggle');
+  const menuDrawer = document.getElementById('mobile-menu-drawer');
+  const iconMenu = document.getElementById('nav-icon-menu');
+  const iconClose = document.getElementById('nav-icon-close');
+  const navItems = document.querySelectorAll('.mobile-nav-item');
+
+  let isOpen = false;
+
+  const toggleMenu = (open?: boolean) => {
+    isOpen = open !== undefined ? open : !isOpen;
+
+    if (isOpen) {
+      menuDrawer?.classList.remove('hidden');
+      iconMenu?.classList.add('hidden');
+      iconClose?.classList.remove('hidden');
+      menuBtn?.setAttribute('aria-expanded', 'true');
+    } else {
+      menuDrawer?.classList.add('hidden');
+      iconMenu?.classList.remove('hidden');
+      iconClose?.classList.add('hidden');
+      menuBtn?.setAttribute('aria-expanded', 'false');
+    }
+  };
+
+  menuBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    toggleMenu();
+  });
+
+  // Close menu when clicking any navigation link
+  navItems.forEach((item) => {
+    item.addEventListener('click', () => {
+      toggleMenu(false);
+    });
+  });
+
+  // Close menu when clicking outside
+  document.addEventListener('click', (e) => {
+    if (isOpen && !menuDrawer?.contains(e.target as Node) && !menuBtn?.contains(e.target as Node)) {
+      toggleMenu(false);
+    }
+  });
+
+  // Close menu on Escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && isOpen) {
+      toggleMenu(false);
+    }
+  });
+</script>

@@ -5,8 +5,14 @@ import { siteConfig } from '../config/site';
 // Import screenshot chat testimoni asli (WebP)
 import testi1 from '../assets/testimoni/testi-1.webp';
 import testi2 from '../assets/testimoni/testi-2.webp';
+import testiBuyer1 from '../assets/testimoni/testi-buyer-1.webp';
+import testiBuyer2 from '../assets/testimoni/testi-buyer-2.webp';
+import testiBuyer3 from '../assets/testimoni/testi-buyer-3.webp';
 
 const testiImages: Record<string, ImageMetadata> = {
+  'testi-buyer-1': testiBuyer1,
+  'testi-buyer-2': testiBuyer2,
+  'testi-buyer-3': testiBuyer3,
   'testi-1': testi1,
   'testi-2': testi2,
 };
@@ -15,39 +21,96 @@ const testiImages: Record<string, ImageMetadata> = {
 <section id="testimoni" class="py-16 sm:py-24 bg-white border-b border-stone-200/70">
   <div class="max-w-6xl mx-auto px-4 sm:px-6">
     
-    <!-- Section Heading: Testimoni Asli (Frameless / No AI Card) -->
-    <div class="max-w-2xl mb-12 sm:mb-16 fade-up-element text-center sm:text-left">
+    <!-- Section Heading -->
+    <div class="max-w-2xl mb-10 sm:mb-14 fade-up-element text-center sm:text-left">
       <p class="text-xs sm:text-sm font-medium tracking-widest uppercase text-rosebrand-600 mb-2 font-body">
-        Testimoni Penitip
+        Bukti Kepuasan & Transaksi Nyata
       </p>
       <h2 class="font-heading font-semibold text-3xl sm:text-5xl text-warmtext-dark tracking-tight mb-3">
-        Cerita Nyata dari Teman-Teman Penitip
+        Baju Cepat Laku, Pembeli Puas & Wangi
       </h2>
       <p class="text-warmtext-muted text-sm sm:text-base leading-relaxed font-body">
-        Tangkapan layar obrolan asli dan bukti kepuasan setelah barang berhasil terjual di Titip Jual Izah.
+        Tangkapan layar obrolan asli dari customer pembeli dan teman-teman penitip. Bukti barang dirawat rapi, wangi, cepat laku, dan hasil penjualan langsung cair.
       </p>
     </div>
 
-    <!-- Testimonial Grid (Natural Story/Chat Presentation: GAK PAKAI CARD) -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-10 sm:gap-14 max-w-4xl mx-auto font-body">
+    <!-- Filter Tabs (Anti-Slop Clean Pills) -->
+    <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 mb-10 sm:mb-12 font-body">
+      <button
+        type="button"
+        data-filter="all"
+        class="testi-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 bg-rosebrand-600 text-white shadow-sm cursor-pointer"
+      >
+        Semua Testimoni ({siteConfig.testimonials.length})
+      </button>
+      <button
+        type="button"
+        data-filter="buyer"
+        class="testi-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 bg-stone-100 text-stone-600 hover:bg-stone-200/80 cursor-pointer"
+      >
+        👗 Kepuasan Pembeli (3)
+      </button>
+      <button
+        type="button"
+        data-filter="seller"
+        class="testi-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 bg-stone-100 text-stone-600 hover:bg-stone-200/80 cursor-pointer"
+      >
+        🛍️ Kepuasan Penitip (2)
+      </button>
+    </div>
+
+    <!-- Testimonial Grid -->
+    <div id="testi-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 font-body">
       {siteConfig.testimonials.map((testi) => {
         const img = testiImages[testi.id];
+        const isBuyer = testi.category === 'buyer';
         return (
-          <div class="fade-up-element flex flex-col items-center sm:items-start">
-            <!-- Natural Story Image (Clean Minimal Shadow) -->
-            <div class="w-full max-w-[360px] mx-auto overflow-hidden rounded-2xl shadow-sm border border-stone-200/80 aspect-[9/16] bg-stone-100 mb-4">
+          <div
+            data-category={testi.category}
+            class="testi-item fade-up-element flex flex-col items-center sm:items-start transition-all duration-300"
+          >
+            <!-- Natural Story Image (Click to Expand Lightbox) -->
+            <div
+              class="testi-card-media group relative w-full max-w-[340px] mx-auto overflow-hidden rounded-2xl shadow-sm border border-stone-200/80 aspect-[9/16] bg-stone-100 mb-4 cursor-pointer"
+              data-full-src={img?.src}
+              data-alt={testi.alt}
+              title="Klik untuk melihat ukuran penuh"
+            >
               {img && (
                 <Image
                   src={img}
                   alt={testi.alt}
-                  class="w-full h-full object-cover object-top"
+                  class="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                  loading="lazy"
                 />
               )}
+              
+              <!-- Subtle Hover Hint -->
+              <div class="absolute inset-0 bg-stone-900/30 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center p-4">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/95 text-warmtext-dark text-xs font-medium shadow-md backdrop-blur-sm">
+                  <svg class="w-3.5 h-3.5 text-rosebrand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
+                  </svg>
+                  Perbesar Chat
+                </span>
+              </div>
             </div>
 
-            <!-- Customer Notes (Clean Typography, No Card Wrapping) -->
-            <div class="text-center sm:text-left w-full max-w-[360px] mx-auto px-1">
-              <h4 class="font-heading font-bold text-xl text-warmtext-dark">
+            <!-- Notes & Info -->
+            <div class="text-center sm:text-left w-full max-w-[340px] mx-auto px-1">
+              <div class="flex items-center justify-center sm:justify-start gap-2 mb-1.5">
+                <span class={`inline-block text-[11px] font-semibold px-2 py-0.5 rounded-full ${
+                  isBuyer 
+                    ? 'bg-rose-50 text-rose-700 border border-rose-200/70' 
+                    : 'bg-emerald-50 text-emerald-700 border border-emerald-200/70'
+                }`}>
+                  {isBuyer ? 'Kepuasan Pembeli' : 'Kepuasan Penitip'}
+                </span>
+                <span class="text-[11px] text-warmtext-muted/80">•</span>
+                <span class="text-[11px] text-warmtext-muted/80">{testi.date}</span>
+              </div>
+
+              <h4 class="font-heading font-bold text-lg text-warmtext-dark">
                 {testi.senderName}
               </h4>
               <p class="text-xs text-rosebrand-600 font-medium">
@@ -64,3 +127,110 @@ const testiImages: Record<string, ImageMetadata> = {
 
   </div>
 </section>
+
+<!-- Lightbox Modal for Full Chat Screenshots -->
+<div
+  id="testi-modal"
+  class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-6 transition-opacity duration-200"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Tangkapan layar testimoni diperbesar"
+>
+  <button
+    id="testi-modal-close"
+    type="button"
+    class="absolute top-4 right-4 sm:top-6 sm:right-6 text-white/80 hover:text-white p-2 rounded-full bg-black/40 hover:bg-black/70 transition-colors z-10"
+    aria-label="Tutup pratinjau"
+  >
+    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+    </svg>
+  </button>
+  
+  <div class="relative max-w-full max-h-full flex items-center justify-center">
+    <img
+      id="testi-modal-img"
+      src=""
+      alt=""
+      class="max-h-[88vh] max-w-[92vw] sm:max-w-md object-contain rounded-2xl shadow-2xl border border-white/10"
+    />
+  </div>
+</div>
+
+<script>
+  // Tab Filter Logic
+  const filterBtns = document.querySelectorAll<HTMLButtonElement>('.testi-filter-btn');
+  const testiItems = document.querySelectorAll<HTMLElement>('.testi-item');
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.filter;
+
+      // Update button styles
+      filterBtns.forEach((b) => {
+        b.classList.remove('bg-rosebrand-600', 'text-white', 'shadow-sm');
+        b.classList.add('bg-stone-100', 'text-stone-600', 'hover:bg-stone-200/80');
+      });
+      btn.classList.remove('bg-stone-100', 'text-stone-600', 'hover:bg-stone-200/80');
+      btn.classList.add('bg-rosebrand-600', 'text-white', 'shadow-sm');
+
+      // Filter grid items
+      testiItems.forEach((item) => {
+        const cat = item.dataset.category;
+        if (filter === 'all' || cat === filter) {
+          item.style.display = 'flex';
+          setTimeout(() => {
+            item.style.opacity = '1';
+            item.style.transform = 'translateY(0)';
+          }, 10);
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  // Lightbox Modal Logic
+  const modal = document.getElementById('testi-modal');
+  const modalImg = document.getElementById('testi-modal-img') as HTMLImageElement;
+  const modalClose = document.getElementById('testi-modal-close');
+  const mediaCards = document.querySelectorAll<HTMLElement>('.testi-card-media');
+
+  function openModal(src: string, alt: string) {
+    if (!modal || !modalImg) return;
+    modalImg.src = src;
+    modalImg.alt = alt;
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    if (!modal) return;
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    document.body.style.overflow = '';
+  }
+
+  mediaCards.forEach((card) => {
+    card.addEventListener('click', () => {
+      const src = card.dataset.fullSrc || '';
+      const alt = card.dataset.alt || '';
+      if (src) openModal(src, alt);
+    });
+  });
+
+  modalClose?.addEventListener('click', closeModal);
+
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      closeModal();
+    }
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+      closeModal();
+    }
+  });
+</script>

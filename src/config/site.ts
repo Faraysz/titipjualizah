@@ -66,6 +66,7 @@ export interface GalleryItem {
 
 export interface TestimonialItem {
   id: string;
+  category: 'buyer' | 'seller';
   senderName: string;
   itemSold: string;
   message: string;
@@ -417,26 +418,61 @@ export const siteConfig = {
   ] as GalleryItem[],
 
   // ==========================================
-  // 9. TESTIMONI ASLI (CHAT WHATSAPP PENITIP)
+  // 9. TESTIMONI ASLI (CHAT WHATSAPP PEMBELI & PENITIP)
   // ==========================================
   testimonials: [
     {
+      id: 'testi-buyer-1',
+      category: 'buyer',
+      senderName: 'Kak Cika (Pembeli)',
+      itemSold: 'Cardigan Rajut Navy',
+      message: 'Bagus bngtt sukakk 😻🫶🏻 makasii kak paketnya udah nyampe!',
+      date: 'Testimoni Pembeli @titipjualizah',
+      imagePath: 'testi-buyer-1.webp',
+      alt: 'Screenshot chat WhatsApp testimoni pembeli puas cardigan rajut navy di Titip Jual Izah',
+      isPlaceholder: false,
+    },
+    {
+      id: 'testi-buyer-2',
+      category: 'buyer',
+      senderName: 'Kak Nabila (Pembeli)',
+      itemSold: 'Kemeja Salur Biru',
+      message: 'Kak uda aku terimaa yaa kemejanya... wangii bangettt sukaaa 💖💖🫶🏻 sangat sesuai ekspektasi...',
+      date: 'Testimoni Pembeli @titipjualizah',
+      imagePath: 'testi-buyer-2.webp',
+      alt: 'Screenshot chat WhatsApp testimoni pembeli kemeja wangi dan sesuai ekspektasi di Titip Jual Izah',
+      isPlaceholder: false,
+    },
+    {
+      id: 'testi-buyer-3',
+      category: 'buyer',
+      senderName: 'Kak Dani (Pembeli)',
+      itemSold: 'Dress Tartan Merah',
+      message: 'Ka makasih baju nya udah dateng, CANTIKK 🩵',
+      date: 'Testimoni Pembeli @titipjualizah',
+      imagePath: 'testi-buyer-3.webp',
+      alt: 'Screenshot chat WhatsApp testimoni pembeli dress tartan cantik di Titip Jual Izah',
+      isPlaceholder: false,
+    },
+    {
       id: 'testi-1',
-      senderName: 'Testimonial Penitip',
+      category: 'seller',
+      senderName: 'Penitip Baju (Repeat Order)',
       itemSold: '3 Pcs Baju Sold di TikTok',
       message: 'Kemaren itu pas tipjul pertamaa gacor bgt di tiktok ada 3 baju yg sold, trs pas tipjul keduaa banyak bgt yg wa aku uda ada 2 baju yg soldd, skrng uda mau tipjul yg ke 3 kalinya 😭😭❤️❤️',
-      date: 'Testimoni Asli @titipjualizah',
-      imagePath: 'testi-1.jpg',
+      date: 'Testimoni Penitip @titipjualizah',
+      imagePath: 'testi-1.webp',
       alt: 'Screenshot chat WhatsApp bukti kepuasan penitip baju di Titip Jual Izah',
       isPlaceholder: false,
     },
     {
       id: 'testi-2',
-      senderName: 'Testimonial Penitip',
+      category: 'seller',
+      senderName: 'Penitip Baju',
       itemSold: 'Jasa Titip Jual Baju',
       message: 'Trima kasih banyak kak. Sangat bermanfaat sekalii 🙏🏼... Oke terima kasih banyak kk puas bngt pakek jatipnya kk 🥰❤️',
-      date: 'Testimoni Asli @titipjualizah',
-      imagePath: 'testi-2.jpg',
+      date: 'Testimoni Penitip @titipjualizah',
+      imagePath: 'testi-2.webp',
       alt: 'Screenshot testimoni puas penitip di Titip Jual Izah',
       isPlaceholder: false,
     },
