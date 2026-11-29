@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Hero from '../components/Hero.astro';
+import Tentang from '../components/Tentang.astro';
 import Pricing from '../components/Pricing.astro';
 import HowItWorks from '../components/HowItWorks.astro';
 import Terms from '../components/Terms.astro';
@@ -11,6 +12,7 @@ import Testimonials from '../components/Testimonials.astro';
 import Faq from '../components/Faq.astro';
 import CtaFooter from '../components/CtaFooter.astro';
 import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
+import MusicPlayer from '../components/MusicPlayer.astro';
 import { siteConfig } from '../config/site';
 ---
 
@@ -26,7 +28,10 @@ import { siteConfig } from '../config/site';
     <!-- 2. Hero Section -->
     <Hero />
 
-    <!-- 3. Pilih Sistem Layanan (Terima Beres vs Titip Jual Biasa + Tabel Komparasi) -->
+    <!-- 3. Tentang Titip Jual Izah (Sejak 2024 & Hampir 100 Penitip) -->
+    <Tentang />
+
+    <!-- 4. Pilih Sistem Layanan (Terima Beres vs Titip Jual Biasa + Tabel Komparasi) -->
     <Pricing />
 
     <!-- 4. Alur Daftar (Titip Jual Biasa & Format Foto) -->
@@ -53,4 +58,7 @@ import { siteConfig } from '../config/site';
 
   <!-- 9. Tombol WhatsApp Mengambang (Auto-hide saat di section penutup) -->
   <FloatingWhatsApp />
+
+  <!-- 10. Pemutar Musik Latar (LANY - Stuck) -->
+  <MusicPlayer />
 </Layout>

@@ -22,14 +22,17 @@ const waUrl = getWhatsAppUrl('Halo Kak Izah, saya mau tanya syarat titip jual pa
       </p>
     </div>
 
-    <!-- Accordion Native <details> (Satu per sistem, Styling Elegan & Bersih) -->
-    <div class="space-y-5 font-body">
+    <!-- Smooth CSS Grid Accordion (Satu per sistem, Styling Elegan & Bersih) -->
+    <div class="space-y-5 font-body" id="terms-accordion-group">
       {termsList.map((item, idx) => (
-        <details
-          class="group rounded-2xl border border-stone-200/90 bg-cream-50/50 p-6 sm:p-7 transition-all duration-200 open:bg-white open:border-rosebrand-300 open:shadow-sm"
-          open={idx === 0}
+        <div
+          class={`terms-item rounded-2xl border border-stone-200/90 bg-cream-50/50 p-6 sm:p-7 transition-all duration-300 ${idx === 0 ? 'is-open' : ''}`}
         >
-          <summary class="flex items-center justify-between gap-4 cursor-pointer list-none select-none focus:outline-none">
+          <button
+            type="button"
+            class="terms-toggle w-full text-left flex items-center justify-between gap-4 cursor-pointer select-none focus:outline-none group"
+            aria-expanded={idx === 0 ? 'true' : 'false'}
+          >
             <div class="flex items-center gap-3">
               <span class="w-8 h-8 rounded-full bg-rosebrand-100 text-rosebrand-700 flex items-center justify-center text-xs font-bold shrink-0">
                 0{idx + 1}
@@ -45,25 +48,30 @@ const waUrl = getWhatsAppUrl('Halo Kak Izah, saya mau tanya syarat titip jual pa
             </div>
 
             <!-- Chevron indicator -->
-            <span class="w-7 h-7 rounded-full bg-stone-100 group-hover:bg-rosebrand-100 flex items-center justify-center text-stone-400 group-hover:text-rosebrand-600 transition-transform duration-300 group-open:rotate-180 shrink-0">
+            <span class="terms-chevron w-7 h-7 rounded-full bg-stone-100 group-hover:bg-rosebrand-100 flex items-center justify-center text-stone-400 group-hover:text-rosebrand-600 shrink-0">
               <Icon name="chevron-down" class="w-4 h-4" />
             </span>
-          </summary>
+          </button>
 
-          <div class="pt-6 mt-4 border-t border-stone-200/70 text-xs sm:text-sm text-warmtext-muted leading-relaxed">
-            <ol class="list-decimal pl-5 space-y-3 text-warmtext-dark">
-              {item.terms.map((t) => (
-                <li class="pl-1 leading-relaxed">
-                  {t}
-                </li>
-              ))}
-            </ol>
+          <!-- Smooth Slide Down / Slide Up Content Wrapper -->
+          <div class="terms-content-wrapper">
+            <div class="terms-content-inner">
+              <div class="pt-6 mt-4 border-t border-stone-200/70 text-xs sm:text-sm text-warmtext-muted leading-relaxed">
+                <ol class="list-decimal pl-5 space-y-3 text-warmtext-dark">
+                  {item.terms.map((t) => (
+                    <li class="pl-1 leading-relaxed">
+                      {t}
+                    </li>
+                  ))}
+                </ol>
 
-            <div class="mt-6 p-4 rounded-xl bg-cream-50 border border-blush-200 text-xs text-rosebrand-900 font-medium">
-              📌 {item.closingNote}
+                <div class="mt-6 p-4 rounded-xl bg-cream-50 border border-blush-200 text-xs text-rosebrand-900 font-medium">
+                  📌 {item.closingNote}
+                </div>
+              </div>
             </div>
           </div>
-        </details>
+        </div>
       ))}
     </div>
 
@@ -86,3 +94,78 @@ const waUrl = getWhatsAppUrl('Halo Kak Izah, saya mau tanya syarat titip jual pa
   </div>
 </section>
 
+<style>
+  /* Smooth Accordion Animation using CSS Grid */
+  .terms-item.is-open {
+    background-color: #ffffff;
+    border-color: #fda4b4;
+    box-shadow: 0 4px 20px -6px rgba(225, 29, 72, 0.08);
+  }
+
+  .terms-content-wrapper {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 0.3s ease;
+  }
+
+  .terms-content-inner {
+    overflow: hidden;
+  }
+
+  .terms-item.is-open .terms-content-wrapper {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .terms-chevron {
+    transition:
+      transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 0.25s ease,
+      color 0.25s ease;
+  }
+
+  .terms-item.is-open .terms-chevron {
+    transform: rotate(180deg);
+    background-color: #ffe4e8;
+    color: #e11d48;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .terms-item,
+    .terms-content-wrapper,
+    .terms-chevron {
+      transition: none !important;
+    }
+  }
+</style>
+
+<script>
+  const termsItems = document.querySelectorAll('.terms-item');
+
+  termsItems.forEach((item) => {
+    const toggle = item.querySelector('.terms-toggle');
+
+    toggle?.addEventListener('click', () => {
+      const isOpen = item.classList.contains('is-open');
+
+      // Tutup item lain supaya fokus & mulus
+      termsItems.forEach((other) => {
+        if (other !== item && other.classList.contains('is-open')) {
+          other.classList.remove('is-open');
+          other.querySelector('.terms-toggle')?.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      if (isOpen) {
+        item.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+      } else {
+        item.classList.add('is-open');
+        toggle.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+</script>

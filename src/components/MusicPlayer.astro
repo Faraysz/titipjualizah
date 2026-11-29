@@ -1,0 +1,322 @@
+---
+import Icon from './Icon.astro';
+---
+
+<!-- Hidden YouTube Player Container (Tetap aktif di DOM tanpa terlihat) -->
+<div class="fixed bottom-0 left-0 w-1 h-1 opacity-0 pointer-events-none -z-10 overflow-hidden" aria-hidden="true">
+  <div id="yt-bg-music"></div>
+</div>
+
+<!-- Floating Mini Music Player Pill (Pojok Kiri Bawah) -->
+<div
+  id="music-player-container"
+  class="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-40 flex items-center font-body transition-all duration-300"
+>
+  <div
+    id="music-pill"
+    class="flex items-center gap-2.5 bg-white/95 backdrop-blur-md border border-blush-200/90 shadow-soft rounded-full p-1.5 pr-3 sm:pr-3.5 transition-all duration-300 hover:border-rosebrand-300"
+  >
+    <!-- Play / Pause Button -->
+    <button
+      type="button"
+      id="music-toggle-btn"
+      aria-label="Putar atau jeda lagu Stuck oleh LANY"
+      class="relative w-9 h-9 rounded-full bg-rosebrand-600 hover:bg-rosebrand-700 text-white flex items-center justify-center shadow-xs transition-all duration-200 hover:scale-105 active:scale-95 shrink-0 cursor-pointer"
+    >
+      <!-- Pulse indicator saat belum play -->
+      <span
+        id="music-idle-pulse"
+        class="absolute inset-0 rounded-full bg-rosebrand-500/40 animate-ping"
+      ></span>
+
+      <span id="music-icon-play" class="relative z-10 flex items-center justify-center pl-0.5">
+        <Icon name="play" class="w-3.5 h-3.5 text-white" />
+      </span>
+      <span id="music-icon-pause" class="relative z-10 hidden items-center justify-center">
+        <Icon name="pause" class="w-3.5 h-3.5 text-white" />
+      </span>
+    </button>
+
+    <!-- Song Details + Smooth Collapse -->
+    <div id="music-info-panel" class="music-info-panel flex items-center gap-2.5">
+      <div class="music-info-inner flex items-center gap-2.5">
+        <div class="min-w-0 max-w-[130px] sm:max-w-[170px]">
+          <div class="flex items-center gap-1.5">
+            <p class="text-xs font-semibold text-warmtext-dark truncate leading-tight">
+              Stuck — LANY
+            </p>
+            <!-- Mini Equalizer Bars (Aktif saat Playing) -->
+            <span id="music-eq" class="hidden items-end gap-[2px] h-3 shrink-0" aria-hidden="true">
+              <span class="eq-bar w-[2.5px] bg-rosebrand-500 rounded-full"></span>
+              <span class="eq-bar w-[2.5px] bg-rosebrand-500 rounded-full"></span>
+              <span class="eq-bar w-[2.5px] bg-rosebrand-500 rounded-full"></span>
+            </span>
+          </div>
+          <p id="music-status-text" class="text-[10px] text-warmtext-muted truncate leading-tight mt-0.5">
+            Klik untuk putar lagu
+          </p>
+        </div>
+
+        <!-- Minimize / Expand Toggle -->
+        <button
+          type="button"
+          id="music-collapse-btn"
+          aria-label="Perkecil pemutar lagu"
+          title="Perkecil / Buka info lagu"
+          class="w-6 h-6 rounded-full text-stone-400 hover:text-warmtext-dark hover:bg-stone-100 flex items-center justify-center transition-colors shrink-0 cursor-pointer"
+        >
+          <Icon name="x" class="w-3.5 h-3.5" />
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Equalizer animation */
+  @keyframes eqBounce {
+    0%, 100% { height: 3px; }
+    50% { height: 11px; }
+  }
+
+  .eq-bar {
+    height: 4px;
+    animation: eqBounce 0.9s ease-in-out infinite;
+  }
+
+  .eq-bar:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+
+  .eq-bar:nth-child(3) {
+    animation-delay: 0.4s;
+  }
+
+  /* Smooth collapse/expand text panel */
+  .music-info-panel {
+    display: grid;
+    grid-template-columns: 1fr;
+    opacity: 1;
+    transition:
+      grid-template-columns 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 0.25s ease;
+  }
+
+  .music-info-panel.is-collapsed {
+    grid-template-columns: 0fr;
+    opacity: 0;
+  }
+
+  .music-info-inner {
+    overflow: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .eq-bar,
+    #music-idle-pulse {
+      animation: none !important;
+    }
+    .music-info-panel {
+      transition: none !important;
+    }
+  }
+</style>
+
+<script>
+  // Deklarasi tipe global YouTube IFrame API
+  declare global {
+    interface Window {
+      YT: any;
+      onYouTubeIframeAPIReady: () => void;
+    }
+  }
+
+  const toggleBtn = document.getElementById('music-toggle-btn');
+  const collapseBtn = document.getElementById('music-collapse-btn');
+  const infoPanel = document.getElementById('music-info-panel');
+  const musicPill = document.getElementById('music-pill');
+  const iconPlay = document.getElementById('music-icon-play');
+  const iconPause = document.getElementById('music-icon-pause');
+  const idlePulse = document.getElementById('music-idle-pulse');
+  const eqBars = document.getElementById('music-eq');
+  const statusText = document.getElementById('music-status-text');
+
+  // Official YouTube ID untuk "LANY - Stuck" (Album: Soft)
+  const YOUTUBE_VIDEO_ID = '4qSjyl8JN4g';
+
+  let ytPlayer: any = null;
+  let isPlayerReady = false;
+  let isPlaying = false;
+  let userPausedManually = false;
+  let firstInteractionBound = false;
+
+  function setUiPlaying(playing: boolean) {
+    isPlaying = playing;
+    if (playing) {
+      iconPlay?.classList.add('hidden');
+      iconPlay?.classList.remove('flex');
+      iconPause?.classList.remove('hidden');
+      iconPause?.classList.add('flex');
+      idlePulse?.classList.add('hidden');
+      eqBars?.classList.remove('hidden');
+      eqBars?.classList.add('flex');
+      if (statusText) statusText.textContent = 'Sedang diputar ♪';
+    } else {
+      iconPlay?.classList.remove('hidden');
+      iconPlay?.classList.add('flex');
+      iconPause?.classList.add('hidden');
+      iconPause?.classList.remove('flex');
+      eqBars?.classList.add('hidden');
+      eqBars?.classList.remove('flex');
+      if (!userPausedManually) {
+        idlePulse?.classList.remove('hidden');
+        if (statusText) statusText.textContent = 'Klik untuk putar lagu';
+      } else {
+        idlePulse?.classList.add('hidden');
+        if (statusText) statusText.textContent = 'Dijeda';
+      }
+    }
+  }
+
+  function tryPlayMusic() {
+    if (!ytPlayer || !isPlayerReady) return;
+    try {
+      ytPlayer.setVolume(38);
+      ytPlayer.playVideo();
+    } catch {
+      // Browser memblokir autoplay sebelum interaksi user
+    }
+  }
+
+  function initYouTubePlayer() {
+    if (ytPlayer) return;
+
+    ytPlayer = new window.YT.Player('yt-bg-music', {
+      height: '1',
+      width: '1',
+      videoId: YOUTUBE_VIDEO_ID,
+      playerVars: {
+        autoplay: 1,
+        loop: 1,
+        playlist: YOUTUBE_VIDEO_ID,
+        controls: 0,
+        disablekb: 1,
+        fs: 0,
+        modestbranding: 1,
+        playsinline: 1,
+      },
+      events: {
+        onReady: (event: any) => {
+          isPlayerReady = true;
+          event.target.setVolume(38);
+          tryPlayMusic();
+        },
+        onStateChange: (event: any) => {
+          // 1 = PLAYING, 2 = PAUSED, 0 = ENDED
+          if (event.data === window.YT.PlayerState.PLAYING) {
+            setUiPlaying(true);
+          } else if (
+            event.data === window.YT.PlayerState.PAUSED ||
+            event.data === window.YT.PlayerState.ENDED
+          ) {
+            setUiPlaying(false);
+          }
+        },
+      },
+    });
+  }
+
+  // Muat script YouTube IFrame API
+  function loadYouTubeApi() {
+    if (window.YT && window.YT.Player) {
+      initYouTubePlayer();
+      return;
+    }
+
+    const prevCallback = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => {
+      if (typeof prevCallback === 'function') prevCallback();
+      initYouTubePlayer();
+    };
+
+    const scriptTag = document.createElement('script');
+    scriptTag.src = 'https://www.youtube.com/iframe_api';
+    scriptTag.async = true;
+    document.head.appendChild(scriptTag);
+  }
+
+  // Jalankan musik otomatis pada interaksi pertama jika autoplay awal diblokir browser
+  function bindFirstInteraction() {
+    if (firstInteractionBound) return;
+    firstInteractionBound = true;
+
+    const unlockAudio = (e: Event) => {
+      // Jangan trigger unlock kalau yang diklik tombol toggle sendiri (biar ditangani toggleBtn)
+      if (toggleBtn?.contains(e.target as Node) || collapseBtn?.contains(e.target as Node)) {
+        return;
+      }
+      if (!isPlaying && !userPausedManually && isPlayerReady) {
+        tryPlayMusic();
+      }
+    };
+
+    document.addEventListener('click', unlockAudio, { once: true, passive: true });
+    document.addEventListener('touchstart', unlockAudio, { once: true, passive: true });
+  }
+
+  // Tombol Play / Pause manual
+  toggleBtn?.addEventListener('click', () => {
+    if (!isPlayerReady || !ytPlayer) {
+      if (statusText) statusText.textContent = 'Memuat lagu...';
+      loadYouTubeApi();
+      return;
+    }
+
+    // Jika sedang collapsed, expand sekalian saat di-play
+    if (infoPanel?.classList.contains('is-collapsed') && !isPlaying) {
+      infoPanel.classList.remove('is-collapsed');
+      musicPill?.classList.remove('pr-1.5');
+      musicPill?.classList.add('pr-3', 'sm:pr-3.5');
+    }
+
+    if (isPlaying) {
+      userPausedManually = true;
+      ytPlayer.pauseVideo();
+      setUiPlaying(false);
+    } else {
+      userPausedManually = false;
+      tryPlayMusic();
+    }
+  });
+
+  // Tombol Perkecil / Collapse (smooth)
+  collapseBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    infoPanel?.classList.add('is-collapsed');
+    musicPill?.classList.remove('pr-3', 'sm:pr-3.5');
+    musicPill?.classList.add('pr-1.5');
+  });
+
+  // Kecilkan volume otomatis saat ada video showcase yang suaranya dinyalakan
+  const showcaseVideos = document.querySelectorAll('video');
+  showcaseVideos.forEach((vid) => {
+    vid.addEventListener('volumechange', () => {
+      if (!ytPlayer || !isPlayerReady) return;
+      const anyUnmutedPlaying = Array.from(showcaseVideos).some((v) => !v.muted && !v.paused);
+      ytPlayer.setVolume(anyUnmutedPlaying ? 8 : 38);
+    });
+    vid.addEventListener('play', () => {
+      if (!ytPlayer || !isPlayerReady) return;
+      if (!vid.muted) ytPlayer.setVolume(8);
+    });
+    vid.addEventListener('pause', () => {
+      if (!ytPlayer || !isPlayerReady) return;
+      const anyUnmutedPlaying = Array.from(showcaseVideos).some((v) => !v.muted && !v.paused);
+      if (!anyUnmutedPlaying) ytPlayer.setVolume(38);
+    });
+  });
+
+  // Inisialisasi
+  loadYouTubeApi();
+  bindFirstInteraction();
+</script>

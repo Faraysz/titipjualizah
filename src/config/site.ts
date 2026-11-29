@@ -110,12 +110,17 @@ export const siteConfig = {
   paymentNote: 'Metode pembayaran: transfer bank, e-wallet, dan QRIS (info lengkap lewat chat WhatsApp)',
   
   // ==========================================
-  // 3. MEDIA SOSIAL RESMI (@titipjualizah)
+  // 3. MEDIA SOSIAL RESMI
   // ==========================================
-  socialHandle: '@titipjualizah',
-  instagramUrl: 'https://instagram.com/titipjualizah',
-  tiktokUrl: 'https://tiktok.com/@titipjualizah',
-  threadsUrl: 'https://threads.net/@titipjualizah',
+  socialHandle: '@titipjual_izah',
+  instagramHandle: '@titipjual_izah',
+  instagramUrl: 'https://instagram.com/titipjual_izah',
+  tiktokHandle: '@titipjual.izah',
+  tiktokUrl: 'https://tiktok.com/@titipjual.izah',
+  tiktok2Handle: '@titipjualizah2',
+  tiktok2Url: 'https://tiktok.com/@titipjualizah2',
+  threadsHandle: '@titipjual_izah',
+  threadsUrl: 'https://threads.net/@titipjual_izah',
 
   // ==========================================
   // 3B. BAGIAN PENUTUP PERSONAL (FOTO IZAH + WA)
@@ -140,8 +145,8 @@ export const siteConfig = {
       tagline: 'Kirim barang ke admin, kamu tinggal santai menunggu laporan penjualan.',
       keunggulan: 'Praktis, hemat waktu, tanpa repot teknis penjualan sama sekali.',
       cocokUntuk: 'Cocok untuk penitip yang sibuk atau ingin layanan menyeluruh.',
-      biaya: 'Rp10.000 / baju',
-      biayaDetail: 'DP Rp5.000/baju di awal setelah paket diterima admin, sisa Rp5.000/baju saat barang sudah ada yang checkout.',
+      biaya: 'Rp9.000 / baju',
+      biayaDetail: 'DP Rp5.000/baju di awal setelah paket diterima admin, sisa Rp4.000/baju saat barang sudah ada yang checkout.',
       checklistTitle: 'Yang Kak Izah kerjakan:',
       checklist: [
         'Foto aesthetic produk yang memikat pembeli',
@@ -150,7 +155,7 @@ export const siteConfig = {
         'Packing rapi + diberi parfum biar wangi & premium',
         'Kirim langsung paket ke kantor ekspedisi',
       ],
-      mediaPromosi: 'Grup WA + Story WA (900–1.000 penonton & anggota aktif), Instagram Feed & Story, TikTok Postingan & Story, serta Threads.',
+      mediaPromosi: 'Grup WA + Story WA (900–1.000 penonton & anggota aktif), Instagram Feed & Story, 2 Akun TikTok (@titipjual.izah & @titipjualizah2), serta Threads.',
       catatanPenitip: 'Penitip cukup kirim barang ke alamat admin (ongkir ditanggung penitip) lalu tunggu laporan cuan!',
       buttonText: 'Daftar Terima Beres',
       waMessage: 'Halo Kak Izah, saya tertarik sistem Terima Beres',
@@ -167,12 +172,12 @@ export const siteConfig = {
       biayaDetail: 'Paket Hemat Rp25.000 untuk 10 foto (hanya Rp2.500/foto) atau Satuan Rp5.000/foto. Dihitung PER FOTO (kolase 4–6 baju dalam 1 frame tetap dihitung 1 foto!).',
       checklistTitle: 'Benefit tiap foto yang diposting:',
       checklist: [
-        '1x Posting Instagram Feed + Story',
-        '1x Posting Threads',
-        '1x Posting TikTok',
+        '1x Posting Instagram Feed + Story (@titipjual_izah)',
+        '1x Posting Threads (@titipjual_izah)',
+        'Posting di 2 Akun TikTok (@titipjual.izah & @titipjualizah2)',
         '1x Share ke Grup WhatsApp 200+ member aktif',
       ],
-      mediaPromosi: 'Instagram, TikTok, Threads, dan Grup WhatsApp 200+ anggota aktif.',
+      mediaPromosi: 'Instagram, 2 Akun TikTok (@titipjual.izah & @titipjualizah2), Threads, dan Grup WhatsApp 200+ anggota aktif.',
       catatanPenitip: 'Penitip yang foto, ukur, packing, dan kirim sendiri ke pembeli. Customer akan langsung chat ke WhatsApp kamu.',
       buttonText: 'Daftar Titip Jual Biasa',
       waMessage: 'Halo Kak Izah, saya tertarik sistem Titip Jual Biasa',
@@ -210,13 +215,13 @@ export const siteConfig = {
     },
     {
       fitur: 'Biaya Jasa',
-      terimaBeres: 'Rp10.000 / baju (DP Rp5.000 + Pelunasan Rp5.000)',
+      terimaBeres: 'Rp9.000 / baju (DP Rp5.000 + Pelunasan Rp4.000)',
       titipBiasa: 'Rp5.000 / foto (Paket Hemat 10 foto Rp25.000)',
     },
     {
       fitur: 'Media Jangkauan Promosi',
-      terimaBeres: '4 Sosmed + Story/Grup WA (900–1.000 viewers & members)',
-      titipBiasa: '4 Sosmed + Grup WA (200+ members aktif)',
+      terimaBeres: '4 Sosmed (Instagram, 2 Akun TikTok, Threads) + Story/Grup WA (900–1.000 viewers & members)',
+      titipBiasa: '4 Sosmed (Instagram, 2 Akun TikTok, Threads) + Grup WA (200+ members aktif)',
     },
   ] as ComparisonRow[],
 
@@ -242,7 +247,7 @@ export const siteConfig = {
     {
       number: '04',
       title: 'Lolos QC & Siap Tayang',
-      desc: 'Foto yang lolos langsung dijadwalkan posting di Instagram, TikTok, Threads, dan Grup WhatsApp. Tunggu chat dari pembeli!',
+      desc: 'Foto yang lolos langsung dijadwalkan posting di Instagram, 2 Akun TikTok, Threads, dan Grup WhatsApp. Tunggu chat dari pembeli!',
     },
   ] as StepItem[],
 
@@ -256,7 +261,7 @@ export const siteConfig = {
       systemTitle: 'Syarat & Ketentuan Sistem Terima Beres',
       systemSubtitle: 'Wajib dibaca sebelum mengirimkan paket baju ke alamat admin Kak Izah.',
       terms: [
-        'Wajib follow akun TikTok dan Instagram @titipjualizah sebelum mendaftar.',
+        'Wajib follow akun TikTok (@titipjual.izah & @titipjualizah2) dan Instagram @titipjual_izah sebelum mendaftar.',
         'Sebelum kirim barang, wajib kirim foto satu per satu via WhatsApp untuk dicek model oleh admin (ada beberapa kriteria model yang tidak diterima).',
         'Pakaian wajib dalam kondisi bersih, sudah dicuci, dan tidak berdebu.',
         'Layak pakai dan layak jual. Minus minor (noda samar, sedikit transfer warna) masih bisa diterima. Kerusakan mayor (bolong, noda besar, luntur parah) tidak bisa diproses.',
@@ -264,7 +269,7 @@ export const siteConfig = {
         'Skincare & makeup: diterima walau segel/plastik sudah dibuka atau tanpa box, selama belum kedaluwarsa dan sisa isi dijelaskan jujur di caption. Tanggal kedaluwarsa / nomor batch wajib terlihat di foto. [KONFIRMASI IZAH: apakah produk sangat personal seperti lipstik/maskara bekas pakai diterima atau tidak].',
         'Jumlah barang: minimal 10 pcs, maksimal 30 pcs per sekali pengiriman.',
         'Ongkos kirim paket ke alamat admin ditanggung oleh penitip.',
-        'Biaya jasa Rp10.000/pcs: DP Rp5.000/pcs dibayar setelah paket diterima admin, dan sisa Rp5.000/pcs dilunasi saat ada barang yang terjual.',
+        'Biaya jasa Rp9.000/pcs: DP Rp5.000/pcs dibayar setelah paket diterima admin, dan sisa Rp4.000/pcs dilunasi saat ada barang yang terjual.',
         'Harga jual ditentukan oleh penitip sendiri atau bisa mengikuti rekomendasi realistis dari admin.',
       ],
       closingNote: 'Dengan menitipkan barang ke sistem Terima Beres, penitip dianggap telah membaca dan menyetujui seluruh ketentuan di atas.',
@@ -273,7 +278,7 @@ export const siteConfig = {
       systemTitle: 'Syarat & Ketentuan Sistem Titip Jual Biasa',
       systemSubtitle: 'Wajib dipahami oleh penitip yang memilih memegang barang sendiri.',
       terms: [
-        'Wajib follow akun TikTok dan Instagram @titipjualizah sebelum mendaftar.',
+        'Wajib follow akun TikTok (@titipjual.izah & @titipjualizah2) dan Instagram @titipjual_izah sebelum mendaftar.',
         'Foto wajib lengkap dengan caption detail (bahan, LD, PJ, harga, kondisi, serta minus secara jujur).',
         'Status barang (original / non-original) wajib dijelaskan jujur di caption. Dilarang menyebut barang non-original sebagai original.',
         'Barang harus layak pakai dan layak jual (tanpa sobek, bolong, atau luntur parah). Jika terbukti menipu customer, penitip langsung di-blacklist permanen.',
@@ -427,7 +432,7 @@ export const siteConfig = {
       senderName: 'Kak Cika (Pembeli)',
       itemSold: 'Cardigan Rajut Navy',
       message: 'Bagus bngtt sukakk 😻🫶🏻 makasii kak paketnya udah nyampe!',
-      date: 'Testimoni Pembeli @titipjualizah',
+      date: 'Testimoni Pembeli @titipjual_izah',
       imagePath: 'testi-buyer-1.webp',
       alt: 'Screenshot chat WhatsApp testimoni pembeli puas cardigan rajut navy di Titip Jual Izah',
       isPlaceholder: false,
@@ -438,7 +443,7 @@ export const siteConfig = {
       senderName: 'Kak Nabila (Pembeli)',
       itemSold: 'Kemeja Salur Biru',
       message: 'Kak uda aku terimaa yaa kemejanya... wangii bangettt sukaaa 💖💖🫶🏻 sangat sesuai ekspektasi...',
-      date: 'Testimoni Pembeli @titipjualizah',
+      date: 'Testimoni Pembeli @titipjual_izah',
       imagePath: 'testi-buyer-2.webp',
       alt: 'Screenshot chat WhatsApp testimoni pembeli kemeja wangi dan sesuai ekspektasi di Titip Jual Izah',
       isPlaceholder: false,
@@ -449,7 +454,7 @@ export const siteConfig = {
       senderName: 'Kak Dani (Pembeli)',
       itemSold: 'Dress Tartan Merah',
       message: 'Ka makasih baju nya udah dateng, CANTIKK 🩵',
-      date: 'Testimoni Pembeli @titipjualizah',
+      date: 'Testimoni Pembeli @titipjual_izah',
       imagePath: 'testi-buyer-3.webp',
       alt: 'Screenshot chat WhatsApp testimoni pembeli dress tartan cantik di Titip Jual Izah',
       isPlaceholder: false,
@@ -460,7 +465,7 @@ export const siteConfig = {
       senderName: 'Penitip Baju (Repeat Order)',
       itemSold: '3 Pcs Baju Sold di TikTok',
       message: 'Kemaren itu pas tipjul pertamaa gacor bgt di tiktok ada 3 baju yg sold, trs pas tipjul keduaa banyak bgt yg wa aku uda ada 2 baju yg soldd, skrng uda mau tipjul yg ke 3 kalinya 😭😭❤️❤️',
-      date: 'Testimoni Penitip @titipjualizah',
+      date: 'Testimoni Penitip @titipjual_izah',
       imagePath: 'testi-1.webp',
       alt: 'Screenshot chat WhatsApp bukti kepuasan penitip baju di Titip Jual Izah',
       isPlaceholder: false,
@@ -471,7 +476,7 @@ export const siteConfig = {
       senderName: 'Penitip Baju',
       itemSold: 'Jasa Titip Jual Baju',
       message: 'Trima kasih banyak kak. Sangat bermanfaat sekalii 🙏🏼... Oke terima kasih banyak kk puas bngt pakek jatipnya kk 🥰❤️',
-      date: 'Testimoni Penitip @titipjualizah',
+      date: 'Testimoni Penitip @titipjual_izah',
       imagePath: 'testi-2.webp',
       alt: 'Screenshot testimoni puas penitip di Titip Jual Izah',
       isPlaceholder: false,
@@ -483,13 +488,13 @@ export const siteConfig = {
   // ==========================================
   faqs: [
     {
-      question: '1. Mengapa terdapat biaya di awal, dan tidak dibayarkan setelah barang terjual?',
+      question: 'Mengapa terdapat biaya di awal, dan tidak dibayarkan setelah barang terjual?',
       answer: `Kami bekerja sebagai penyedia jasa titip jual. Biaya tersebut merupakan biaya jasa untuk proses pemotretan produk, pengemasan, hingga promosi produk dengan jangkauan yang luas.
 
 Kami tidak menetapkan margin keuntungan dari penjualan barang Anda. Seluruh biaya yang dikenakan adalah murni untuk layanan jasa yang kami berikan sesuai dengan kemampuan dan fasilitas kami.`,
     },
     {
-      question: '2. Bagaimana jika barang tidak terjual dalam masa penitipan 3 bulan?',
+      question: 'Bagaimana jika barang tidak terjual dalam masa penitipan 3 bulan?',
       answer: `Kami melakukan promosi secara berulang melalui grup WhatsApp dan story WhatsApp dengan jangkauan lebih dari 900 kontak, yang merupakan target pasar yang tepat di bidang fashion sejak tahun 2024.
 
 Sistem promosi yang kami terapkan adalah:
@@ -500,7 +505,7 @@ Sistem promosi yang kami terapkan adalah:
 Apabila setelah seluruh tahapan tersebut barang masih belum terjual, penitip akan tetap mendapatkan hasil foto produk yang telah dilengkapi dengan keterangan ukuran dan harga. Dengan demikian, penitip tetap dapat mempromosikan barangnya secara mandiri dan tidak pulang dengan tangan kosong.`,
     },
     {
-      question: '3. Mengapa pada sistem terima beres diwajibkan mengirimkan foto terlebih dahulu, padahal barang dapat dipilih langsung di homestore?',
+      question: 'Mengapa pada sistem terima beres diwajibkan mengirimkan foto terlebih dahulu, padahal barang dapat dipilih langsung di homestore?',
       answer: `Ketentuan ini berlaku dengan alasan sebagai berikut:
 1. Admin tidak dapat selalu berada di homestore selama 24 jam, sehingga diperlukan seleksi awal melalui foto.
 2. Berdasarkan pengalaman sejak tahun 2024, banyak penitip yang memberikan barang dengan model lama, yang kurang diminati oleh target pasar kami yang menyasar model kekinian dan sering kali menimbulkan keluhan karena barang tidak laku.
@@ -508,7 +513,7 @@ Apabila setelah seluruh tahapan tersebut barang masih belum terjual, penitip aka
     },
     {
       question: 'Bedanya sistem Terima Beres dan Titip Jual Biasa apa, Kak?',
-      answer: 'Di sistem Terima Beres, kamu tinggal kirim baju ke alamat admin. Kak Izah yang urus foto aesthetic, ukur LD/PJ, posting, packing wangi, sampai kirim ke pembeli (biaya Rp10.000/baju). Sedangkan di sistem Titip Jual Biasa, baju tetap di rumahmu; kamu yang foto, ukur, dan kirim sendiri, admin hanya bantu promosikan fotomu ke 4 sosmed (biaya mulai Rp5.000/foto atau paket hemat Rp25.000/10 foto).',
+      answer: 'Di sistem Terima Beres, kamu tinggal kirim baju ke alamat admin. Kak Izah yang urus foto aesthetic, ukur LD/PJ, posting, packing wangi, sampai kirim ke pembeli (biaya Rp9.000/baju: DP Rp5.000 di awal + sisa Rp4.000 saat terjual). Sedangkan di sistem Titip Jual Biasa, baju tetap di rumahmu; kamu yang foto, ukur, dan kirim sendiri, admin hanya bantu promosikan fotomu ke 4 sosmed (biaya mulai Rp5.000/foto atau paket hemat Rp25.000/10 foto).',
     },
     {
       question: 'Barang apa saja yang bisa dititip di Titip Jual Izah?',

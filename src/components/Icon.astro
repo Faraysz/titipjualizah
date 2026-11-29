@@ -23,6 +23,8 @@ interface Props {
     | 'send'
     | 'external-link'
     | 'instagram'
+    | 'tiktok'
+    | 'threads'
     | 'truck'
     | 'user-check'
     | 'play'
@@ -182,6 +184,20 @@ const { name, class: className = 'w-5 h-5', size = 20 } = Astro.props;
       <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
       <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
       <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </>
+  )}
+
+  {name === 'tiktok' && (
+    <>
+      <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
+    </>
+  )}
+
+  {name === 'threads' && (
+    <>
+      <circle cx="12" cy="12" r="10" />
+      <path d="M16 11.5c0-.83-.67-1.5-1.5-1.5H12a2.5 2.5 0 1 0 2.5 2.5v-1" />
+      <path d="M12 8c2.2 0 4 1.8 4 4v1a3 3 0 0 1-6 0v-2a4 4 0 1 1 7.2 2.4" />
     </>
   )}
 

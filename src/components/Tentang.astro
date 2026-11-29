@@ -1,0 +1,124 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import buktiPenitipImg from '../assets/tentang/bukti-penitip-2024.webp';
+
+const cities = [
+  'Jember',
+  'Lumajang',
+  'Pasuruan',
+  'Surakarta',
+  'Jawa Tengah',
+  'Jawa Barat',
+  'Jakarta',
+  'Bali',
+  'Danau Toba',
+  '& Luar Kota Lainnya',
+];
+---
+
+<section id="tentang" class="py-16 sm:py-24 bg-cream-50 border-b border-stone-200/70 overflow-hidden">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+
+      <!-- Left Column: Cerita & Fakta Kepercayaan Sejak 2024 -->
+      <div class="lg:col-span-7 fade-up-element text-center lg:text-left">
+        <p class="text-xs sm:text-sm font-medium tracking-widest uppercase text-rosebrand-600 mb-2 font-body">
+          Tentang Titip Jual Izah
+        </p>
+
+        <h2 class="font-heading font-semibold text-3xl sm:text-5xl text-warmtext-dark tracking-tight leading-[1.12] mb-5">
+          Dipercaya Sejak <span class="italic font-normal text-rosebrand-600">2024</span> oleh Hampir 100 Penitip
+        </h2>
+
+        <div class="space-y-4 text-sm sm:text-base text-warmtext-muted leading-relaxed font-body mb-8 max-w-2xl mx-auto lg:mx-0">
+          <p>
+            Dari tahun <strong>2024</strong> sudah banyak teman-teman yang titip jual di sini — bukan hanya dari dalam kota, tetapi dari <strong>luar kota juga banyak</strong> yang mengirimkan paket koleksinya.
+          </p>
+          <p>
+            Hingga kini sudah <strong>hampir 100 orang</strong> mempercayakan baju dan fashion preloved-nya pada layanan <strong>Titip Jual Terima Beres</strong> ini. Semua diurus amanah dari mulai kurasi, foto katalog aesthetic, ukur detail, promosi di berbagai media sosial, sampai packing wangi ke pembeli.
+          </p>
+        </div>
+
+        <!-- 3 Highlight Angka Bersih (Clean Stats Strip) -->
+        <div class="grid grid-cols-3 gap-3 sm:gap-5 py-5 border-y border-stone-200/80 mb-7 font-body text-left">
+          <div>
+            <p class="font-heading font-bold text-2xl sm:text-3xl text-rosebrand-600 leading-none mb-1">
+              2024
+            </p>
+            <p class="text-[11px] sm:text-xs text-warmtext-muted leading-snug">
+              Aktif beroperasi &amp; dipercaya sejak 2024
+            </p>
+          </div>
+          <div class="border-l border-stone-200/80 pl-3 sm:pl-5">
+            <p class="font-heading font-bold text-2xl sm:text-3xl text-warmtext-dark leading-none mb-1">
+              ~100
+            </p>
+            <p class="text-[11px] sm:text-xs text-warmtext-muted leading-snug">
+              Orang percaya sistem Terima Beres
+            </p>
+          </div>
+          <div class="border-l border-stone-200/80 pl-3 sm:pl-5">
+            <p class="font-heading font-bold text-2xl sm:text-3xl text-rosebrand-600 leading-none mb-1">
+              Nasional
+            </p>
+            <p class="text-[11px] sm:text-xs text-warmtext-muted leading-snug">
+              Penitip dalam &amp; luar kota aman
+            </p>
+          </div>
+        </div>
+
+        <!-- Kota Asal Penitip -->
+        <div class="mb-8 font-body">
+          <p class="text-xs font-medium text-warmtext-dark mb-2.5">
+            Asal kota penitip yang sudah mempercayakan barangnya:
+          </p>
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2">
+            {cities.map((city) => (
+              <span class="px-3 py-1 rounded-full bg-white border border-blush-200/80 text-xs text-warmtext-muted shadow-2xs">
+                {city}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <!-- CTA Ringkas -->
+        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 font-body">
+          <a
+            href="#pilih-sistem"
+            class="w-full sm:w-auto px-6 py-3 rounded-full text-sm font-semibold bg-rosebrand-600 hover:bg-rosebrand-700 text-white shadow-btn hover:-translate-y-0.5 active:translate-y-0 transition-all inline-flex items-center justify-center gap-2"
+          >
+            <span>Lihat Sistem Terima Beres</span>
+            <Icon name="arrow-right" class="w-4 h-4 text-white" />
+          </a>
+          <a
+            href="#testimoni"
+            class="w-full sm:w-auto px-6 py-3 rounded-full text-sm font-medium bg-white hover:bg-cream-100 text-warmtext-dark border border-stone-200/90 hover:border-rosebrand-300 shadow-xs transition-all inline-flex items-center justify-center gap-2"
+          >
+            <span>Cek Bukti Testimoni</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Column: Foto Bukti Rekap Asli Penitip (WebP) -->
+      <div class="lg:col-span-5 fade-up-element">
+        <div class="relative mx-auto max-w-sm">
+          <div class="overflow-hidden rounded-2xl aspect-[4/5] shadow-soft border border-stone-200/80 bg-stone-100">
+            <Image
+              src={buktiPenitipImg}
+              alt="Catatan asli rekap data hampir 100 penitip Titip Jual Izah dari berbagai kota sejak 2024"
+              loading="lazy"
+              class="w-full h-full object-cover object-center"
+            />
+          </div>
+
+          <!-- <div class="mt-3 flex items-center justify-between text-xs text-warmtext-muted font-body px-1">
+            <span class="tracking-wide">Rekap Asli Data Penitip (No. 55–91+)</span>
+            <span class="text-rosebrand-600 font-medium">Dalam &amp; Luar Kota</span>
+          </div> -->
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

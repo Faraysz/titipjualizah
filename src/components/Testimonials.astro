@@ -30,7 +30,7 @@ const testiImages: Record<string, ImageMetadata> = {
         Baju Cepat Laku, Pembeli Puas & Wangi
       </h2>
       <p class="text-warmtext-muted text-sm sm:text-base leading-relaxed font-body">
-        Tangkapan layar obrolan asli dari customer pembeli dan teman-teman penitip. Bukti barang dirawat rapi, wangi, cepat laku, dan hasil penjualan langsung cair.
+        Sejak 2024, hampir 100 penitip dari dalam maupun luar kota telah mempercayakan koleksinya di Titip Jual Izah. Berikut tangkapan layar obrolan asli dari pembeli dan penitip.
       </p>
     </div>
 
@@ -131,15 +131,16 @@ const testiImages: Record<string, ImageMetadata> = {
 <!-- Lightbox Modal for Full Chat Screenshots -->
 <div
   id="testi-modal"
-  class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-6 transition-opacity duration-200"
+  class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 opacity-0 pointer-events-none transition-opacity duration-300 ease-out"
   role="dialog"
   aria-modal="true"
+  aria-hidden="true"
   aria-label="Tangkapan layar testimoni diperbesar"
 >
   <button
     id="testi-modal-close"
     type="button"
-    class="absolute top-4 right-4 sm:top-6 sm:right-6 text-white/80 hover:text-white p-2 rounded-full bg-black/40 hover:bg-black/70 transition-colors z-10"
+    class="absolute top-4 right-4 sm:top-6 sm:right-6 text-white/80 hover:text-white p-2 rounded-full bg-black/40 hover:bg-black/70 transition-colors z-10 cursor-pointer"
     aria-label="Tutup pratinjau"
   >
     <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -152,7 +153,7 @@ const testiImages: Record<string, ImageMetadata> = {
       id="testi-modal-img"
       src=""
       alt=""
-      class="max-h-[88vh] max-w-[92vw] sm:max-w-md object-contain rounded-2xl shadow-2xl border border-white/10"
+      class="max-h-[88vh] max-w-[92vw] sm:max-w-md object-contain rounded-2xl shadow-2xl border border-white/10 scale-95 opacity-0 transition-all duration-300 ease-out"
     />
   </div>
 </div>
@@ -174,15 +175,19 @@ const testiImages: Record<string, ImageMetadata> = {
       btn.classList.remove('bg-stone-100', 'text-stone-600', 'hover:bg-stone-200/80');
       btn.classList.add('bg-rosebrand-600', 'text-white', 'shadow-sm');
 
-      // Filter grid items
+      // Filter grid items smoothly
       testiItems.forEach((item) => {
         const cat = item.dataset.category;
         if (filter === 'all' || cat === filter) {
           item.style.display = 'flex';
-          setTimeout(() => {
-            item.style.opacity = '1';
-            item.style.transform = 'translateY(0)';
-          }, 10);
+          item.style.opacity = '0';
+          item.style.transform = 'translateY(10px)';
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              item.style.opacity = '1';
+              item.style.transform = 'translateY(0)';
+            });
+          });
         } else {
           item.style.display = 'none';
         }
@@ -190,7 +195,7 @@ const testiImages: Record<string, ImageMetadata> = {
     });
   });
 
-  // Lightbox Modal Logic
+  // Lightbox Modal Logic (Smooth Fade & Zoom)
   const modal = document.getElementById('testi-modal');
   const modalImg = document.getElementById('testi-modal-img') as HTMLImageElement;
   const modalClose = document.getElementById('testi-modal-close');
@@ -200,15 +205,23 @@ const testiImages: Record<string, ImageMetadata> = {
     if (!modal || !modalImg) return;
     modalImg.src = src;
     modalImg.alt = alt;
-    modal.classList.remove('hidden');
-    modal.classList.add('flex');
+    modal.classList.remove('opacity-0', 'pointer-events-none');
+    modal.classList.add('opacity-100', 'pointer-events-auto');
+    modal.setAttribute('aria-hidden', 'false');
+    requestAnimationFrame(() => {
+      modalImg.classList.remove('scale-95', 'opacity-0');
+      modalImg.classList.add('scale-100', 'opacity-100');
+    });
     document.body.style.overflow = 'hidden';
   }
 
   function closeModal() {
-    if (!modal) return;
-    modal.classList.add('hidden');
-    modal.classList.remove('flex');
+    if (!modal || !modalImg) return;
+    modal.classList.add('opacity-0', 'pointer-events-none');
+    modal.classList.remove('opacity-100', 'pointer-events-auto');
+    modal.setAttribute('aria-hidden', 'true');
+    modalImg.classList.add('scale-95', 'opacity-0');
+    modalImg.classList.remove('scale-100', 'opacity-100');
     document.body.style.overflow = '';
   }
 
@@ -229,7 +242,7 @@ const testiImages: Record<string, ImageMetadata> = {
   });
 
   window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+    if (e.key === 'Escape' && modal && modal.classList.contains('opacity-100')) {
       closeModal();
     }
   });

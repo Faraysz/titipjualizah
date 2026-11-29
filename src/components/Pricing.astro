@@ -55,7 +55,7 @@ const waTitipBiasaUrl = getWhatsAppUrl(siteConfig.titipBiasaWaMessage);
               </span>
             </div>
             <p class="text-xs text-warmtext-muted leading-relaxed">
-              DP Rp5.000/pcs setelah barang sampai di admin, sisa Rp5.000/pcs saat barang ada yang checkout.
+              {systems[0].biayaDetail}
             </p>
             <p class="text-[11px] text-warmtext-soft mt-1.5 italic">
               *Tarif bisa menyesuaikan jenis barang, tanya dulu lewat WhatsApp.
@@ -83,10 +83,15 @@ const waTitipBiasaUrl = getWhatsAppUrl(siteConfig.titipBiasaWaMessage);
           </div>
 
           <!-- Media Promosi -->
-          <div class="p-3 rounded-lg bg-rosebrand-50 border border-blush-200 text-xs text-rosebrand-800 leading-relaxed mb-6">
+          <div class="p-3 rounded-lg bg-rosebrand-50 border border-blush-200 text-xs text-rosebrand-800 leading-relaxed mb-4">
             <strong class="font-semibold block mb-0.5">Media Promosi:</strong>
             {systems[0].mediaPromosi}
           </div>
+
+          <p class="text-xs text-warmtext-muted mb-6 flex items-center gap-1.5">
+            <Icon name="shield-check" class="w-4 h-4 text-rosebrand-600 shrink-0" />
+            <span>Dipercaya hampir 100 penitip sejak 2024. <a href="#tentang" class="text-rosebrand-600 font-medium hover:underline">Lihat detailnya →</a></span>
+          </p>
         </div>
 
         <!-- Tombol Action -->
@@ -130,7 +135,7 @@ const waTitipBiasaUrl = getWhatsAppUrl(siteConfig.titipBiasaWaMessage);
               </span>
             </div>
             <p class="text-xs text-warmtext-muted leading-relaxed">
-              Paket Hemat Rp25.000 untuk 10 foto (hanya Rp2.500/foto) atau Satuan Rp5.000/foto. Dihitung PER FOTO (kolase 4–6 baju dalam 1 frame tetap dihitung 1 foto!).
+              {systems[1].biayaDetail}
             </p>
             <p class="text-[11px] text-warmtext-soft mt-1.5 italic">
               *Tarif bisa menyesuaikan jenis barang, tanya dulu lewat WhatsApp.
@@ -193,7 +198,7 @@ const waTitipBiasaUrl = getWhatsAppUrl(siteConfig.titipBiasaWaMessage);
 
         <div class="space-y-4 text-xs sm:text-sm text-warmtext-muted leading-relaxed">
           <p>
-            Di Titip Jual Izah, <strong>pembayaran awal hanya SETENGAH dari biaya jasa</strong> (DP Rp5.000/pcs untuk sistem Terima Beres). Sisa Rp5.000/pcs baru dilunasi nanti setelah barangmu mulai laku terjual.
+            Di Titip Jual Izah, <strong>pembayaran di awal cukup DP Rp5.000/pcs</strong> untuk sistem Terima Beres (dari total tarif Rp9.000/pcs). Sisa Rp4.000/pcs baru dilunasi nanti setelah barangmu mulai laku terjual.
           </p>
 
           <p>

@@ -23,7 +23,8 @@ const waUrl = getWhatsAppUrl();
     </a>
 
     <!-- Desktop Nav Links (DM Sans 500) -->
-    <nav class="hidden md:flex items-center gap-5 lg:gap-6 text-sm font-medium text-warmtext-muted">
+    <nav class="hidden lg:flex items-center gap-4 xl:gap-5 text-xs xl:text-sm font-medium text-warmtext-muted whitespace-nowrap">
+      <a href="#tentang" class="hover:text-rosebrand-600 transition-colors">Tentang</a>
       <a href="#pilih-sistem" class="hover:text-rosebrand-600 transition-colors">Pilih Sistem</a>
       <a href="#alur-daftar" class="hover:text-rosebrand-600 transition-colors">Alur Daftar</a>
       <a href="#syarat-ketentuan" class="hover:text-rosebrand-600 transition-colors">Syarat &amp; Ketentuan</a>
@@ -34,23 +35,23 @@ const waUrl = getWhatsAppUrl();
     </nav>
 
     <!-- Top Right Actions (WhatsApp Button + Mobile Hamburger) -->
-    <div class="flex items-center gap-2 sm:gap-3">
+    <div class="flex items-center gap-2 sm:gap-3 shrink-0">
       <!-- WhatsApp CTA Button -->
       <a
         href={waUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-rosebrand-600 hover:bg-rosebrand-700 text-white shadow-btn hover:-translate-y-0.5 active:translate-y-0 transition-all"
+        class="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-rosebrand-600 hover:bg-rosebrand-700 text-white shadow-btn hover:-translate-y-0.5 active:translate-y-0 transition-all whitespace-nowrap"
       >
         <Icon name="message-circle" class="w-4 h-4 text-white shrink-0" />
         <span class="inline sm:inline">Chat WhatsApp</span>
       </a>
 
-      <!-- Mobile Hamburger / 3-Line Menu Button (Only Visible on Mobile) -->
+      <!-- Mobile/Tablet Hamburger Menu Button -->
       <button
         type="button"
         id="mobile-menu-toggle"
-        class="md:hidden w-10 h-10 rounded-full bg-white border border-blush-200 hover:border-rosebrand-300 text-warmtext-dark flex items-center justify-center shadow-xs transition-colors focus:outline-none focus:ring-2 focus:ring-rosebrand-500/20"
+        class="lg:hidden w-10 h-10 rounded-full bg-white border border-blush-200 hover:border-rosebrand-300 text-warmtext-dark flex items-center justify-center shadow-xs transition-colors focus:outline-none focus:ring-2 focus:ring-rosebrand-500/20"
         aria-label="Buka Menu Navigasi"
         aria-expanded="false"
         aria-controls="mobile-menu-drawer"
@@ -62,18 +63,28 @@ const waUrl = getWhatsAppUrl();
 
   </div>
 
-  <!-- Mobile Dropdown Menu Drawer -->
+  <!-- Mobile/Tablet Dropdown Menu Drawer (Smooth CSS Grid Slide) -->
   <div
     id="mobile-menu-drawer"
-    class="hidden md:hidden bg-white/98 backdrop-blur-md border-b border-blush-200 shadow-soft transition-all duration-300 font-body"
+    class="mobile-drawer lg:hidden bg-white/98 backdrop-blur-md shadow-soft font-body"
+    aria-hidden="true"
   >
-    <div class="max-w-6xl mx-auto px-4 py-4 space-y-1">
+    <div class="mobile-drawer-inner">
+      <div class="max-w-6xl mx-auto px-4 py-4 space-y-1 border-b border-blush-200">
       <div class="flex items-center justify-between px-3 pb-2 border-b border-stone-200/60 mb-2">
         <span class="text-[11px] font-semibold uppercase tracking-wider text-rosebrand-600">
           Daftar Menu Halaman
         </span>
         <span class="text-[11px] text-warmtext-muted">Klik untuk langsung menuju bagian</span>
       </div>
+
+      <a href="#tentang" class="mobile-nav-item flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-cream-50 text-sm font-medium text-warmtext-dark transition-colors">
+        <span class="flex items-center gap-2.5">
+          <span class="w-2 h-2 rounded-full bg-rosebrand-500"></span>
+          <span>Tentang Titip Jual Izah</span>
+        </span>
+        <span class="text-xs text-rosebrand-600 font-medium">Sejak 2024</span>
+      </a>
 
       <a href="#pilih-sistem" class="mobile-nav-item flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-cream-50 text-sm font-medium text-warmtext-dark transition-colors">
         <span class="flex items-center gap-2.5">
@@ -144,9 +155,38 @@ const waUrl = getWhatsAppUrl();
         </a>
       </div>
 
+      </div>
     </div>
   </div>
 </header>
+
+<style>
+  .mobile-drawer {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      grid-template-rows 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 0.25s ease;
+  }
+
+  .mobile-drawer.is-open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .mobile-drawer-inner {
+    overflow: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-drawer {
+      transition: none !important;
+    }
+  }
+</style>
 
 <script>
   // Mobile Hamburger Menu Toggle Script
@@ -162,12 +202,14 @@ const waUrl = getWhatsAppUrl();
     isOpen = open !== undefined ? open : !isOpen;
 
     if (isOpen) {
-      menuDrawer?.classList.remove('hidden');
+      menuDrawer?.classList.add('is-open');
+      menuDrawer?.setAttribute('aria-hidden', 'false');
       iconMenu?.classList.add('hidden');
       iconClose?.classList.remove('hidden');
       menuBtn?.setAttribute('aria-expanded', 'true');
     } else {
-      menuDrawer?.classList.add('hidden');
+      menuDrawer?.classList.remove('is-open');
+      menuDrawer?.setAttribute('aria-hidden', 'true');
       iconMenu?.classList.remove('hidden');
       iconClose?.classList.add('hidden');
       menuBtn?.setAttribute('aria-expanded', 'false');

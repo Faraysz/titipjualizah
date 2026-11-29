@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import { siteConfig, getWhatsAppUrl } from '../config/site';
 import Icon from './Icon.astro';
+import SocialIcon from './SocialIcon.astro';
 import logoImg from '../assets/logo.webp';
 import izahPhoto from '../assets/tentang/izah.webp';
 
@@ -118,6 +119,7 @@ const closing = siteConfig.closingSection;
           Navigasi Halaman
         </h4>
         <ul class="space-y-2.5">
+          <li><a href="#tentang" class="text-warmtext-muted hover:text-rosebrand-600 transition-colors">Tentang Titip Jual Izah</a></li>
           <li><a href="#pilih-sistem" class="text-warmtext-muted hover:text-rosebrand-600 transition-colors">Pilih Sistem Layanan</a></li>
           <li><a href="#alur-daftar" class="text-warmtext-muted hover:text-rosebrand-600 transition-colors">Alur Daftar Titip Biasa</a></li>
           <li><a href="#syarat-ketentuan" class="text-warmtext-muted hover:text-rosebrand-600 transition-colors">Syarat &amp; Ketentuan</a></li>
@@ -139,9 +141,9 @@ const closing = siteConfig.closingSection;
               href={waUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="flex items-center gap-2 text-warmtext-dark hover:text-emerald-600 transition-colors font-medium"
+              class="flex items-center gap-2.5 text-warmtext-dark hover:text-emerald-600 transition-colors font-medium"
             >
-              <Icon name="message-circle" class="w-4 h-4 text-emerald-600 shrink-0" />
+              <SocialIcon name="whatsapp" class="w-5 h-5 shrink-0" />
               <span>WhatsApp: {siteConfig.whatsappDisplay}</span>
             </a>
           </li>
@@ -150,10 +152,10 @@ const closing = siteConfig.closingSection;
               href={siteConfig.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="flex items-center gap-2 text-warmtext-dark hover:text-rosebrand-600 transition-colors font-medium"
+              class="flex items-center gap-2.5 text-warmtext-dark hover:text-rosebrand-600 transition-colors font-medium"
             >
-              <Icon name="instagram" class="w-4 h-4 text-rosebrand-600 shrink-0" />
-              <span>Instagram: {siteConfig.socialHandle}</span>
+              <SocialIcon name="instagram" class="w-5 h-5 shrink-0" />
+              <span>Instagram: {siteConfig.instagramHandle}</span>
             </a>
           </li>
           <li>
@@ -161,10 +163,21 @@ const closing = siteConfig.closingSection;
               href={siteConfig.tiktokUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="flex items-center gap-2 text-warmtext-dark hover:text-stone-900 transition-colors font-medium"
+              class="flex items-center gap-2.5 text-warmtext-dark hover:text-stone-900 transition-colors font-medium"
             >
-              <Icon name="arrow-right" class="w-3.5 h-3.5 text-stone-500 shrink-0" />
-              <span>TikTok: {siteConfig.socialHandle}</span>
+              <SocialIcon name="tiktok" class="w-5 h-5 shrink-0" />
+              <span>TikTok 1: {siteConfig.tiktokHandle}</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href={siteConfig.tiktok2Url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center gap-2.5 text-warmtext-dark hover:text-stone-900 transition-colors font-medium"
+            >
+              <SocialIcon name="tiktok" class="w-5 h-5 shrink-0" />
+              <span>TikTok 2: {siteConfig.tiktok2Handle}</span>
             </a>
           </li>
           <li>
@@ -172,10 +185,10 @@ const closing = siteConfig.closingSection;
               href={siteConfig.threadsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="flex items-center gap-2 text-warmtext-dark hover:text-stone-900 transition-colors font-medium"
+              class="flex items-center gap-2.5 text-warmtext-dark hover:text-stone-900 transition-colors font-medium"
             >
-              <Icon name="arrow-right" class="w-3.5 h-3.5 text-stone-500 shrink-0" />
-              <span>Threads: {siteConfig.socialHandle}</span>
+              <SocialIcon name="threads" class="w-5 h-5 shrink-0" />
+              <span>Threads: {siteConfig.threadsHandle}</span>
             </a>
           </li>
           <li class="pt-1 text-[11px] text-warmtext-muted border-t border-stone-200/80">
